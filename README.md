@@ -21,7 +21,7 @@ On a pull-only machine such as a work laptop, run `git remote set-url --push ori
 
 ### Machine-local shell settings
 
-`~/.zshrc` sources `~/.zshrc.local` when it exists. That file is not in the repo, so work aliases, env vars and secrets go there without touching git.
+`~/.zprofile` sources `~/.zprofile.local` and `~/.zshrc` sources `~/.zshrc.local` when they exist. Those files are not in the repo, so work PATH entries, aliases, env vars and secrets go there without touching git.
 
 ## What's tracked
 

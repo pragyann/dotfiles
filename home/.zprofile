@@ -6,3 +6,6 @@
 
 # Added by `rbenv init` on Thu 25 Dec 2025 22:06:25 AEST
 command -v rbenv >/dev/null && eval "$(rbenv init - --no-rehash zsh)"
+
+# Machine-local login settings (work PATH, tool setup). Not in git.
+[ -f "$HOME/.zprofile.local" ] && source "$HOME/.zprofile.local"
