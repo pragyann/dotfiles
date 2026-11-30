@@ -1,0 +1,73 @@
+# Personal-machine extras, on top of the core Brewfile:
+#   brew bundle && brew bundle --file=Brewfile.personal
+
+# ---- Java ----
+# User-friendly launcher for Bazel
+brew "bazelisk"
+# Manage your Java environment
+brew "jenv"
+# Java language server, used by nvim-jdtls
+brew "jdtls"
+# OpenJDK distribution from Azul
+cask "zulu@8"
+
+# ---- Ruby ----
+# Ruby version manager
+brew "rbenv"
+# Powerful, clean, object-oriented scripting language
+brew "ruby", link: false
+
+# ---- media & apps ----
+# Play, record, convert, and stream select audio and video codecs
+brew "ffmpeg"
+cask "font-jetbrains-mono-nerd-font"
+# Whisper dictation/transcription app
+cask "opensuperwhisper"
+
+# ---- VS Code ----
+vscode "anthropic.claude-code"
+vscode "dart-code.dart-code"
+vscode "dart-code.flutter"
+vscode "dbaeumer.vscode-eslint"
+vscode "devsense.composer-php-vscode"
+vscode "devsense.intelli-php-vscode"
+vscode "devsense.phptools-vscode"
+vscode "devsense.profiler-php-vscode"
+vscode "eamodio.gitlens"
+vscode "esbenp.prettier-vscode"
+vscode "github.vscode-github-actions"
+vscode "google.gemini-cli-vscode-ide-companion"
+vscode "mechatroner.rainbow-csv"
+vscode "ms-azuretools.vscode-containers"
+vscode "ms-azuretools.vscode-docker"
+vscode "ms-python.black-formatter"
+vscode "ms-python.debugpy"
+vscode "ms-python.python"
+vscode "ms-python.vscode-pylance"
+vscode "ms-toolsai.jupyter"
+vscode "ms-toolsai.jupyter-keymap"
+vscode "ms-toolsai.jupyter-renderers"
+vscode "ms-toolsai.vscode-jupyter-cell-tags"
+vscode "ms-toolsai.vscode-jupyter-slideshow"
+vscode "ms-vscode.cmake-tools"
+vscode "ms-vscode.cpp-devtools"
+vscode "ms-vscode.cpptools"
+vscode "ms-vscode.cpptools-extension-pack"
+vscode "ms-vscode.cpptools-themes"
+vscode "prisma.prisma"
+vscode "ritwickdey.liveserver"
+vscode "rvest.vs-code-prettier-eslint"
+vscode "tamasfe.even-better-toml"
+vscode "tomoki1207.pdf"
+vscode "vscodevim.vim"
+vscode "vue.volar"
+vscode "whizkydee.material-palenight-theme"
+
+# ---- npm globals ----
+npm "@anthropic-ai/claude-code"
+npm "@google/gemini-cli"
+npm "@openai/codex"
+npm "corepack"
+# PHP language server, used by Neovim
+npm "intelephense"
+npm "yarn"

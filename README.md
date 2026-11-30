@@ -4,15 +4,24 @@ Personal macOS configuration, version controlled and symlinked into place.
 
 ## Setup on a new machine
 
+Install Xcode command line tools (`xcode-select --install`) and [Homebrew](https://brew.sh) first. The repo is public, so it clones over HTTPS without any GitHub login.
+
 ```sh
-git clone git@github.com:pragyann/dotfiles.git ~/github/pragyann/dotfiles
+git clone https://github.com/pragyann/dotfiles.git ~/github/pragyann/dotfiles
 cd ~/github/pragyann/dotfiles
-brew bundle
+brew bundle                                  # core packages, every machine
+brew bundle --file=Brewfile.personal         # personal machine only
 ./install.sh --dry-run
 ./install.sh
 ```
 
 Open a new shell afterwards.
+
+On a pull-only machine such as a work laptop, run `git remote set-url --push origin DISABLED` after cloning so nothing gets pushed by accident. Update with `git pull`, re-running `./install.sh` when `manifest.conf` changes. Avoid `:Lazy update` there, as it rewrites `lazy-lock.json` and dirties the repo; use `:Lazy restore` instead.
+
+### Machine-local shell settings
+
+`~/.zshrc` sources `~/.zshrc.local` when it exists. That file is not in the repo, so work aliases, env vars and secrets go there without touching git.
 
 ## What's tracked
 
@@ -24,17 +33,16 @@ Open a new shell afterwards.
 | WezTerm | `home/.config/wezterm/` | `~/.config/wezterm` |
 | herdr | `home/.config/herdr/config.toml` | `~/.config/herdr/config.toml` |
 | Claude Code | `home/.claude/` | `~/.claude/*` |
-| Agent memory | `home/AGENTS.md` | `~/.claude/CLAUDE.md` **and** `~/.codex/AGENTS.md` |
-| Apple interface design skill | `home/.agents/skills/apple-interface-design/` | `~/.agents/skills/apple-interface-design` **and** `~/.claude/skills/apple-interface-design` |
+| Agent memory | `home/AGENTS.md` | `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md` **and** `~/.copilot/copilot-instructions.md` |
+| Apple interface design skill | `home/.agents/skills/apple-interface-design/` | `~/.agents/skills/apple-interface-design` (Codex, Copilot CLI) **and** `~/.claude/skills/apple-interface-design` (Claude) |
 | Feature loop skill | `home/.agents/skills/feature-loop/` | `~/.claude/skills/feature-loop` only, as it drives Codex as its reviewer |
-| Packages | `Brewfile` | n/a (`brew bundle`) |
+| Packages | `Brewfile` (core), `Brewfile.personal` (extras) | n/a (`brew bundle`) |
 
 `home/` mirrors the layout of `~`, so a repo path tells you where it lands.
 
 ### Agent memory
 
-`home/AGENTS.md` is linked to two places at once, so Claude and Codex read the
-same instructions from one file.
+`home/AGENTS.md` is linked to three places at once, so Claude, Codex and Copilot CLI read the same instructions from one file.
 
 ### Whole directories vs single files
 

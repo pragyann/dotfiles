@@ -1,5 +1,5 @@
-
-
+# Conda, only on machines that have it
+if [ -d /opt/anaconda3 ]; then
 # >>> conda initialize >>>
 # !! Contents within this block are managed by 'conda init' !!
 __conda_setup="$('/opt/anaconda3/bin/conda' 'shell.zsh' 'hook' 2> /dev/null)"
@@ -14,6 +14,7 @@ else
 fi
 unset __conda_setup
 # <<< conda initialize <<<
+fi
 
 export NVM_DIR="$HOME/.nvm"
 [ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"
@@ -46,3 +47,6 @@ alias co="codex"
 # Starship initialization
 export STARSHIP_CONFIG="$HOME/.config/starship/config.toml"
 command -v starship >/dev/null && eval "$(starship init zsh)"
+
+# Machine-local settings (work aliases, env vars, secrets). Not in git.
+[ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"
