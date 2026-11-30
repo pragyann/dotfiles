@@ -40,6 +40,24 @@ brew "typescript-language-server"
 # Manage multiple Node.js versions
 brew "nvm"
 
+# ---- Ruby ----
+# Ruby version manager
+brew "rbenv"
+# Powerful, clean, object-oriented scripting language
+brew "ruby", link: false
+
 # ---- AI ----
 # Brings the power of Copilot coding agent directly to your terminal
 cask "copilot-cli"
+
+# ---- VS Code ----
+vscode "dbaeumer.vscode-eslint"
+vscode "esbenp.prettier-vscode"
+vscode "github.vscode-github-actions"
+vscode "ms-azuretools.vscode-containers"
+vscode "ms-azuretools.vscode-docker"
+vscode "prisma.prisma"
+vscode "ritwickdey.liveserver"
+vscode "rvest.vs-code-prettier-eslint"
+vscode "vscodevim.vim"
+vscode "whizkydee.material-palenight-theme"
