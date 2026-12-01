@@ -82,7 +82,7 @@ config.enable_kitty_keyboard = false
 config.color_scheme = "rose-pine-moon"
 config.font = wezterm.font("Hack Nerd Font")
 config.font_size = 15.0
-config.window_background_opacity = 0.8
+config.window_background_opacity = 0.9
 config.macos_window_background_blur = 50
 -- macOS window tiling (fn+ctrl+arrows) only applies to titled windows. Plain
 -- "RESIZE" drops the title bar, so the keys fall through to the shell as
