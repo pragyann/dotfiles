@@ -35,6 +35,11 @@ fi
 # Keybinding: accept suggestion with Ctrl+F
 bindkey '^f' autosuggest-accept
 
+# Option+Left/Right jump by word. Terminals send these as ESC[1;3D / ESC[1;3C,
+# which zsh leaves unbound, so without this the tail ";3D" is typed instead.
+bindkey '^[[1;3D' backward-word
+bindkey '^[[1;3C' forward-word
+
 # Aliases
 alias up="cd .."
 alias add="git add ."
