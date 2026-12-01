@@ -84,6 +84,10 @@ config.font = wezterm.font("Hack Nerd Font")
 config.font_size = 15.0
 config.window_background_opacity = 0.8
 config.macos_window_background_blur = 50
+-- macOS window tiling (fn+ctrl+arrows) only applies to titled windows. Plain
+-- "RESIZE" drops the title bar, so the keys fall through to the shell as
+-- Ctrl+Home/End. Integrated buttons keep the window titled while staying slim;
+-- they live in the tab bar, so it stays visible even with a single tab.
 config.hide_tab_bar_if_only_one_tab = false
 config.window_decorations = "INTEGRATED_BUTTONS|RESIZE"
 
